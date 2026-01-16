@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    padding: 60px 15px;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.6em;
+}
+
+/* 🌸 FONT KHUSUS NAMA (GREAT VIBES) */
+#nama {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.3em;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+/* KERTAS PESAN */
+.paper {
+    background: #fffaf0;
+    color: #333;
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 12px 25px rgba(0,0,0,.25);
+}
+
+#typing {
+    line-height: 1.5;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 30px;
+    border-radius: 25px;
+    border: none;
+    font-size: 16px;
+    background: white;
+    color: #ff4f7a;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* BALON */
+.balloon {
+    position: absolute;
+    bottom: -150px;
+    width: 45px;
+    height: 65px;
+    border-radius: 50%;
+    animation: naik linear infinite;
+}
+
+@keyframes naik {
+    to { transform: translateY(-120vh); }
+}
+
+/* JUDUL GALERI */
+#judulGaleri {
+    font-size: 1.2em;
+    margin-top: 40px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    display: none;
+}
+
+/* GALERI */
+.gallery {
+    display: none;
+    grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+    gap: 10px;
+    padding: 15px;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.gallery.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.thumb {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* VIEWER */
+.viewer {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: .4s;
+    z-index: 10;
+}
+
+.viewer.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.viewer img {
+    max-width: 90%;
+    max-height: 85%;
+    border-radius: 16px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* LOVE EFFECT */
+.viewer.love::after {
+    content: "❤️";
+    font-size: 120px;
+    position: absolute;
+    animation: love .8s ease;
+}
+
+@keyframes love {
+    0% { transform: scale(0); opacity: 0; }
+    40% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* HP */
+@media (max-width:600px){
+    #nama { font-size: 2em; }
+}
+</style>
+</head>
+<body>
+
+<audio id="musik" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_5c2c4c4d44.mp3">
+</audio>
+
+<div class="container">
+    <h1>🎂 Happy Birthday! 🎉</h1>
+
+    <!-- 🌸 NAMA -->
+    <div id="nama"></div>
+
+    <div class="paper">
+        <div id="typing"></div>
+    </div>
+
+    <button onclick="mulai()">🎁 Touch Me!</button>
+</div>
+
+<h2 id="judulGaleri">📸 Galeri Kenangan ❤️</h2>
+
+<div class="gallery" id="galeri">
+    <img src="foto1.jpg" class="thumb">
+    <img src="foto2.jpg" class="thumb">
+    <img src="foto3.jpg" class="thumb">
+    <img src="foto4.jpg" class="thumb">
+</div>
+
+<div class="viewer" id="viewer">
+    <span class="close" onclick="tutup()">✖</span>
+    <img id="viewerImg">
+</div>
+
+<script>
+/* DATA */
+const nama = "Alycia Shasya Aviana Carissa";
+
+const pesan = [
+    "Hari ini adalah hari yang spesial 🎉",
+    "Semoga kamu selalu sehat dan bahagia 😊",
+    "Terus kejar mimpi-mimpimu ✨",
+    "Semoga semua harapanmu terwujud 💖"
+];
+
+document.getElementById("nama").innerText = nama;
+
+let p = 0, h = 0;
+
+function mulai() {
+    document.getElementById("musik").play();
+    ketik();
+    balon();
+}
+
+/* TYPING */
+function ketik() {
+    if (p < pesan.length) {
+        if (h < pesan[p].length) {
+            typing.innerHTML += pesan[p].charAt(h);
+            h++;
+            setTimeout(ketik, 60);
+        } else {
+            typing.innerHTML += "<br>";
+            h = 0;
+            p++;
+            setTimeout(ketik, 500);
+        }
+    } else {
+        tampilkanGaleri();
+    }
+}
+
+/* TAMPILKAN GALERI */
+function tampilkanGaleri() {
+    const galeri = document.getElementById("galeri");
+    const judul = document.getElementById("judulGaleri");
+
+    judul.style.display = "block";
+    galeri.style.display = "grid";
+
+    setTimeout(() => galeri.classList.add("show"), 100);
+}
+
+/* BALON */
+function balon() {
+    setInterval(() => {
+        const b = document.createElement("div");
+        b.className = "balloon";
+        b.style.left = Math.random() * 100 + "vw";
+        b.style.background = `hsl(${Math.random()*360},70%,60%)`;
+        b.style.animationDuration = (6 + Math.random()*5) + "s";
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 12000);
+    }, 350);
+}
+
+/* GALERI VIEWER */
+const thumbs = document.querySelectorAll(".thumb");
+const viewer = document.getElementById("viewer");
+const viewerImg = document.getElementById("viewerImg");
+
+let index = 0;
+let startX = 0;
+
+thumbs.forEach((img, i) => img.onclick = () => buka(i));
+
+function buka(i) {
+    index = i;
+    viewerImg.src = thumbs[index].src;
+    viewer.classList.add("show","love");
+}
+
+function tutup() {
+    viewer.classList.remove("show","love");
+}
+
+/* SWIPE */
+viewer.addEventListener("touchstart", e => startX = e.touches[0].clientX);
+viewer.addEventListener("touchend", e => {
+    let endX = e.changedTouches[0].clientX;
+    if (startX - endX > 50) next();
+    if (endX - startX > 50) prev();
+});
+
+function next() {
+    index = (index + 1) % thumbs.length;
+    viewerImg.src = thumbs[index].src;
+    love();
+}
+
+function prev() {
+    index = (index - 1 + thumbs.length) % thumbs.length;
+    viewerImg.src = thumbs[index].src;
+    love();
+}
+
+function love() {
+    viewer.classList.remove("love");
+    void viewer.offsetWidth;
+    viewer.classList.add("love");
+}
+</script>
+
+</body>
+</html>
